@@ -149,19 +149,21 @@ const rl=BOT+"?start=ref_"+refCode();
 document.getElementById("reflink").textContent=rl;
 document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(rl);document.getElementById("copy").textContent="Скопировано";}catch(e){document.getElementById("copy").textContent="Ссылка выше";}};
 document.getElementById("share").onclick=()=>{if(navigator.share){navigator.share({title:"Смирнов Медиа",text:"Услуги и защита",url:rl});}};
+function toBot(s){window.open(BOT+"?start=order_"+encodeURIComponent(s),"blank");}
 async function sendOrder(s){
   const name=document.getElementById("fname").value.trim();
   const phone=document.getElementById("fphone").value.trim();
   const d=document.getElementById("done");
   if(name.length<2||phone.length<6){d.textContent="Напишите имя и телефон.";d.classList.remove("hide");return;}
+  d.textContent="Отправляем...";d.classList.remove("hide");
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),6000);
   let sent=false;
-  try{const r=await fetch("https://www.smirnovmedia.ru/api/agent-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({service:s.name,price:s.price,name,phone,ref:refCode(),from:"miniapp"})});sent=r.ok;}catch(e){sent=false;}
-  d.textContent=sent?"Заявка принята. Ответим в течение 15 минут в рабочее время.":"Нажмите «Написать в Telegram» — бот передаст заявку.";
-  d.classList.remove("hide");
-  if(!sent){window.open(BOT+"?start=order_"+encodeURIComponent(s.name),"blank");}
+  try{const r=await fetch("https://www.smirnovmedia.ru/api/agent-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({service:s.name,price:s.price,name,phone,ref:refCode(),from:"miniapp"}),signal:c.signal});sent=r.ok;}catch(e){sent=false;}finally{clearTimeout(t);}
+  if(sent){d.textContent="Заявка принята. Ответим в течение 15 минут в рабочее время.";}
+  else{d.textContent="Открываем Telegram — там бот передаст заявку.";toBot(s.name);}
 }
 document.getElementById("send").onclick=()=>{if(cur)sendOrder({name:cur[0],price:cur[2]});};
-document.getElementById("tobot").onclick=()=>{window.open(BOT+"?start=order_"+encodeURIComponent(cur?cur[0]:""),"blank");};
+document.getElementById("tobot").onclick=()=>{toBot(cur?cur[0]:"");};
 if(window.Telegram&&window.Telegram.WebApp){try{Telegram.WebApp.ready();Telegram.WebApp.expand();}catch(e){}}
 </script>
 </body>
