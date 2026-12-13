@@ -6,84 +6,102 @@
 <title>Смирнов Медиа</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--card:#101a29;--card2:#0c1420;--line:#1c2a3d;--tx:#e9eff8;--mut:#8ea1ba;--ac:#38d6c0}
+:root{--card:#101a29;--card2:#0c1420;--line:#1c2a3d;--tx:#e9eff8;--mut:#8ea1ba;--ac:#38d6c0;--warn:#f0b25a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 50% -10%,#122236 0%,#070b14 55%,#05080f 100%);color:var(--tx);font:400 15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100%}
-.wrap{max-width:520px;margin:0 auto;padding:18px 16px 96px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.brand{font-size:19px;font-weight:650;letter-spacing:.2px}
+.wrap{max-width:520px;margin:0 auto;padding:16px 14px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:19px;font-weight:650}
 .brand span{color:var(--ac)}
 .sub{color:var(--mut);font-size:12.5px;margin-top:3px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
-.tabs{display:flex;gap:6px;background:var(--card2);border:1px solid var(--line);padding:5px;border-radius:14px;margin:14px 0 16px}
-.tab{flex:1;text-align:center;padding:9px 6px;border-radius:10px;font-size:13.5px;color:var(--mut);cursor:pointer;transition:.18s}
+.tabs{display:flex;gap:5px;background:var(--card2);border:1px solid var(--line);padding:5px;border-radius:14px;margin:13px 0 14px}
+.tab{flex:1;text-align:center;padding:9px 4px;border-radius:10px;font-size:12.5px;color:var(--mut);cursor:pointer}
 .tab.on{background:linear-gradient(180deg,#16384a,#10283a);color:var(--tx);box-shadow:inset 0 0 0 1px #21475c}
-.group{margin:18px 0 8px;color:var(--mut);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
-.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(180deg,var(--card),#0d1626);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:9px;cursor:pointer;transition:transform .12s,border-color .18s}
-.item:active{transform:scale(.985);border-color:#2b4a63}
+.group{margin:16px 0 8px;color:var(--mut);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(180deg,var(--card),#0d1626);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:8px;cursor:pointer}
+.item:active{transform:scale(.985)}
 .item .n{font-size:14.5px;font-weight:520}
 .item .d{color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.35}
 .price{color:var(--ac);font-size:14px;font-weight:600;white-space:nowrap}
-.card{background:linear-gradient(180deg,var(--card),#0c1523);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.card{background:linear-gradient(180deg,var(--card),#0c1523);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:11px}
 .h{font-size:16px;font-weight:620;margin-bottom:6px}
 .p{color:var(--mut);font-size:13.5px;line-height:1.5}
-.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:15px;font-size:15px;font-weight:600;background:linear-gradient(180deg,#39e0c8,#22a89e);color:#04211f;margin-top:12px;cursor:pointer}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:15px;font-size:15px;font-weight:600;background:linear-gradient(180deg,#39e0c8,#22a89e);color:#04211f;margin-top:11px;cursor:pointer;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--ac);box-shadow:inset 0 0 0 1px #23525f}
-.input{width:100%;background:#0a1220;border:1px solid var(--line);border-radius:13px;color:var(--tx);padding:14px;font-size:15px;margin-top:9px;outline:none}
-.input:focus{border-color:#2f6d7c}
-.sheet{position:fixed;left:0;right:0;bottom:0;background:#0b1422;border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s ease;z-index:50;max-width:520px;margin:0 auto}
+.btn.small{padding:11px;font-size:13.5px;margin-top:8px}
+.input{width:100%;background:#0a1220;border:1px solid var(--line);border-radius:13px;color:var(--tx);padding:13px;font-size:15px;margin-top:8px;outline:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#0b1422;border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;z-index:50;max-width:520px;margin:0 auto;max-height:88vh;overflow:auto}
 .sheet.on{transform:translateY(0)}
 .mask{position:fixed;inset:0;background:#02060c99;opacity:0;pointer-events:none;transition:.25s;z-index:40}
 .mask.on{opacity:1;pointer-events:auto}
-.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--card2);color:var(--tx);text-decoration:none}
-.ch .t{font-size:14px}
-.ch .g{color:var(--ac);font-size:12.5px}
+.step{display:flex;gap:10px;margin-top:10px}
+.num{flex:0 0 22px;height:22px;border-radius:50%;background:#153444;color:var(--ac);font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.st{font-size:13.5px;color:#cfdbe9;line-height:1.45}
+.pill{display:inline-block;padding:5px 9px;border-radius:9px;background:#12283a;color:var(--ac);font-size:12px;margin:3px 4px 0 0}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--card2);color:var(--tx);text-decoration:none}
+.ch .t{font-size:14px}.ch .g{color:var(--ac);font-size:12.5px}
 .ok{color:var(--ac);font-size:13.5px;margin-top:10px}
-.foot{color:#5f7288;font-size:11.5px;text-align:center;margin-top:22px;line-height:1.5}
+.warn{color:var(--warn);font-size:12.5px;margin-top:8px}
+.foot{color:#5f7288;font-size:11.5px;text-align:center;margin-top:20px;line-height:1.5}
 .hide{display:none}
+.kpi{display:flex;gap:8px;margin-bottom:11px}
+.kbox{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.kv{font-size:19px;font-weight:650;color:var(--ac)}
+.kl{font-size:11px;color:var(--mut);margin-top:2px}
+.avatar{width:74px;height:74px;border-radius:50%;background:linear-gradient(140deg,#1d4b5c,#0d2233);border:1px solid #255a6b;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--ac);font-weight:650}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <div>
-      <div class="brand">Смирнов <span>Медиа</span></div>
-      <div class="sub">Защита, документы, учёт, голосовые агенты</div>
-    </div>
-    <div class="dot"></div>
-  </div>
+  <div class="top"><div><div class="brand">Смирнов <span>Медиа</span></div><div class="sub">Услуги · помощь · заработок</div></div><div class="dot"></div></div>
   <div class="tabs">
     <div class="tab on" data-t="uslugi">Услуги</div>
+    <div class="tab" data-t="pomosh">Помощь</div>
     <div class="tab" data-t="zarabotat">Заработать</div>
-    <div class="tab" data-t="kanaly">Каналы</div>
+    <div class="tab" data-t="kabinet">Кабинет</div>
   </div>
   <div id="uslugi">
     <div class="group">Защита и безопасность</div><div id="g1"></div>
     <div class="group">Документы и учёт</div><div id="g2"></div>
     <div class="group">Люди и дом</div><div id="g3"></div>
     <div class="group">Здоровье и еда</div><div id="g4"></div>
+    <div class="group">Каналы</div><div id="chans"></div>
   </div>
+  <div id="pomosh" class="hide"></div>
   <div id="zarabotat" class="hide">
     <div class="card">
-      <div class="h">Приводите клиентов — получайте процент</div>
-      <div class="p">Вы получаете 10% от суммы заказа на СБП. Выплата после оплаты клиента, в течение трёх рабочих дней.</div>
-      <div id="reflink" class="card" style="margin:14px 0 0;background:#0a1220;font-size:13.5px;word-break:break-all;color:var(--ac)"></div>
+      <div class="h">10% с каждого заказа</div>
+      <div class="p">Ваша ссылка. Человек приходит, заказывает, оплачивает — вы получаете 10% на СБП в течение трёх рабочих дней после оплаты.</div>
+      <div id="reflink" class="card" style="margin:12px 0 0;background:#0a1220;font-size:13px;word-break:break-all;color:var(--ac)"></div>
       <button class="btn" id="copy">Скопировать ссылку</button>
       <button class="btn ghost" id="share">Поделиться</button>
     </div>
     <div class="card">
+      <div class="h">Баллы</div>
+      <div class="p">10 баллов за заявку, 200 баллов за приведённого клиента. 100 баллов = скидка 500 ₽ на любую услугу.</div>
+      <div class="kpi" style="margin-top:12px"><div class="kbox"><div class="kv" id="pts2">0</div><div class="kl">баллов</div></div><div class="kbox"><div class="kv" id="lvl">1</div><div class="kl">уровень</div></div></div>
+    </div>
+    <div class="card">
       <div class="h">Честно о деньгах</div>
-      <div class="p">Процент считается от суммы заказа без расходников и доставки. Доход не гарантирован: всё зависит от того, сколько людей вы приведёте. Налоги с дохода платите сами.</div>
+      <div class="p">Процент — от суммы заказа без расходников и доставки. Доход не гарантирован. Повышенную долю берём только с уже оплаченного заказа, никаких долгов. Налоги с дохода платите сами.</div>
     </div>
   </div>
-  <div id="kanaly" class="hide"></div>
-  <div class="foot">Смирнов Медиа · smirnovmedia.ru<br>Чеки НПД. Ответ на заявку — 15 минут в рабочее время.</div>
+  <div id="kabinet" class="hide">
+    <div class="card" style="display:flex;gap:14px;align-items:center">
+      <div class="avatar">А</div>
+      <div><div class="h" style="margin:0">Артурчик</div><div class="p">Скажет вслух приветствие и подскажет, что нужно</div></div>
+    </div>
+    <div class="card"><div class="h">Мои заявки</div><div id="orders" class="p">Пока пусто.</div></div>
+    <div class="card"><div class="h">Дашборд</div><div class="kpi"><div class="kbox"><div class="kv" id="k1">0</div><div class="kl">заявок</div></div><div class="kbox"><div class="kv" id="k2">0</div><div class="kl">баллов</div></div><div class="kbox"><div class="kv" id="k3">0 ₽</div><div class="kl">скидка</div></div></div><div class="p">Считаем на этом устройстве. После оплаты заказа баллы и скидка подтверждаются менеджером.</div></div>
+  </div>
+  <div class="foot">Смирнов Медиа · smirnovmedia.ru<br>Чеки НПД. Ответ на заявку 15 минут в рабочее время.</div>
 </div>
 <div class="mask" id="mask"></div>
 <div class="sheet" id="sheet">
-  <div class="h" id="sname">Услуга</div>
-  <div class="p" id="sdesc"></div>
-  <div class="price" id="sprice" style="margin-top:10px;font-size:18px"></div>
+  <div class="h" id="sname">Услуга</div><div class="p" id="sdesc"></div>
+  <div class="price" id="sprice" style="margin-top:8px;font-size:18px"></div>
+  <div id="sextra"></div>
   <input class="input" id="fname" placeholder="Как вас зовут">
   <input class="input" id="fphone" type="tel" placeholder="Телефон для связи">
   <button class="btn" id="send">Оставить заявку</button>
@@ -94,76 +112,139 @@ html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 50% -10%
 const BOT="https://t.me/SmirnovMediaBot";
 const DATA=[
  ["Защита и безопасность",[
-  ["Проверка утечек","Проверим, что о вас уже в открытых базах","990 ₽"],
-  ["Объяснение простыми словами","Что случилось и что делать, без терминов","1 900 ₽"],
-  ["Цифровая гигиена","Пароли, двухфакторная защита, восстановление доступа","4 900 ₽"],
-  ["Защита аккаунтов","Закроем доступы, проверим устройства и приложения","2 900 ₽"],
-  ["План реакции на атаку","Пошаговый план на первые часы","4 900 ₽"],
-  ["Наблюдение","Следим за утечками и подозрительными входами","1 900 ₽ в месяц"],
-  ["Пакет защиты","Все проверки и настройки сразу","9 900 ₽"],
-  ["Обучение сотрудников","Час разбора реальных случаев","4 900 ₽"]
- ]],
+  ["Проверка утечек","Что о вас уже в открытых базах","990 ₽"],
+  ["Объяснение простыми словами","Что случилось и что делать","1 900 ₽"],
+  ["Цифровая гигиена","Пароли, двухфакторка, восстановление","4 900 ₽"],
+  ["Защита аккаунтов","Доступы, устройства, приложения","2 900 ₽"],
+  ["План реакции на атаку","Что делать в первые часы","4 900 ₽"],
+  ["Наблюдение","Утечки и подозрительные входы","1 900 ₽ в месяц"],
+  ["Пакет защиты","Все проверки сразу","9 900 ₽"],
+  ["Обучение сотрудников","Час разбора случаев","4 900 ₽"]]],
  ["Документы и учёт",[
+  ["Штраф: оспорить","Заявление и фото, проверка юриста","3 900 ₽"],
   ["Консультация по документам","Что нужно в вашей ситуации","1 900 ₽"],
   ["Документ в суд","Черновик с проверкой юриста","3 900 ₽"],
-  ["Пакет документов","Несколько документов по одному делу","9 900 ₽"],
+  ["Пакет документов","Несколько по одному делу","9 900 ₽"],
   ["Срочно","Срок до одного дня","+2 000 ₽"],
   ["Бухгалтерия ИП","Учёт и отчётность","4 900 ₽"],
   ["Бухгалтерия ООО","Учёт, отчётность, зарплаты","9 900 ₽"],
-  ["Документы для аукциона","Пакет для закупок","4 900 ₽"],
-  ["Смета","Расчёт работ и материалов","2 900 ₽"]
- ]],
+  ["Смета","Расчёт работ и материалов","2 900 ₽"]]],
  ["Люди и дом",[
-  ["Голосовой агент","Робот звонит клиентам круглосуточно","от 9 900 ₽ в месяц"],
-  ["Репетитор","Занятия по школьным предметам","от 1 500 ₽ за час"],
-  ["Уборка разовая","Поддерживающая уборка","120 ₽ за м²"],
-  ["Уборка генеральная","Полная уборка с окнами","250 ₽ за м²"],
-  ["Замер перед ремонтом","Приедем, замерим, посчитаем","2 900 ₽"],
-  ["Контроль ремонта","Проверяем бригаду и сроки","9 900 ₽ в месяц"],
-  ["Курьер","Документы и посылки по Москве","500 / 900 / 1 900 ₽"],
-  ["Меню на неделю","План еды с покупками","9 900 ₽"]
- ]],
+  ["Голосовой агент","Робот звонит клиентам","от 9 900 ₽ в месяц"],
+  ["Репетитор","Школьные предметы","от 1 500 ₽ за час"],
+  ["Уборка разовая","Поддерживающая","120 ₽ за м²"],
+  ["Уборка генеральная","С окнами","250 ₽ за м²"],
+  ["Замер перед ремонтом","Приедем и посчитаем","2 900 ₽"],
+  ["Контроль ремонта","Бригада и сроки","9 900 ₽ в месяц"],
+  ["Курьер","Документы по Москве","500 / 900 / 1 900 ₽"],
+  ["Поиск работы","Проверка вакансии и работодателя","1 900 ₽"]]],
  ["Здоровье и еда",[
   ["Приём врача онлайн","Разговор с врачом","1 900 ₽"],
-  ["Второе мнение","Разбор обследований другим врачом","3 900 ₽"],
+  ["Второе мнение","Разбор обследований","3 900 ₽"],
   ["Анализы базовые","Основные показатели","1 490 ₽"],
-  ["Анализы расширенные","Большой набор показателей","2 900 ₽"],
-  ["Академия, короткий курс","Один курс на месяц","1 900 ₽"],
-  ["Академия, полный доступ","Все курсы на год","9 900 ₽"]
- ]]
+  ["Анализы расширенные","Большой набор","2 900 ₽"],
+  ["Здоровье питомца","Что делать и куда идти","1 900 ₽"],
+  ["Академия, курс","Один курс на месяц","1 900 ₽"],
+  ["Академия, всё","Все курсы на год","9 900 ₽"]]]
+];
+const HELP=[
+ ["Штраф пришёл: что делать","Порядок шагов, ничего не пропустить",[
+  "Откройте постановление: смотрите номер, дату, статью и фото.",
+  "Проверьте срок: 10 дней с вручения — на обжалование, дальше сложнее.",
+  "Сфотографируйте место, знаки и свою машину с номером.",
+  "Подготовьте СТС, права и сам документ.",
+  "Если есть основания — оставьте заявку: юрист проверит и составит заявление.",
+  "Жалоба идёт в орган, выписавший штраф, или в суд. Наши юристы скажут куда."],
+  "Обжалование не гарантирует отмену штрафа. Решает орган или суд."],
+ ["Парковка: где платить","Официальный путь, без посредников",[
+  "Оплата только на официальном портале города. Скачивать сторонние приложения не надо.",
+  "Деньги списываются с вашей карты напрямую, комиссии посредника нет.",
+  "Сохраните чек: он нужен, если придёт спорный штраф.",
+  "Проверьте, что ввели правильный номер машины. Ошибка в букве = штраф."],
+  "Мы не принимаем оплату парковки и штрафов на свой счёт. Это риск и для вас, и для нас."],
+ ["Эвакуировали машину","Куда звонить и что делать",[
+  "Позвоните 112 или в дежурную часть: узнайте, эвакуировали или переместили.",
+  "Сфотографируйте место, где стояла машина: знаки, разметку, время.",
+  "Запишите номер протокола и адрес штрафной площадки.",
+  "Возьмите с собой СТС, права и паспорт.",
+  "На площадке проверьте машину на повреждения ДО оплаты и отъезда, снимайте на видео.",
+  "Если эвакуировали незаконно — оставьте заявку на оспаривание."],
+  "Эвакуацию и хранение оплачивает владелец по тарифу площадки. Мы не берём с этого процент."],
+ ["Куда звонить: экстренное","Коротко и по делу",[
+  "112 — пожар, ДТП, скорая, полиция.",
+  "103 — скорая помощь.",
+  "102 — полиция.",
+  "104 — газовая служба.",
+  "Если человеку плохо: сначала 103, потом звоните близким."],
+  "Врач в чате не ставит диагноз и не назначает лекарства."],
+ ["Собака или кошка: что значит звук","Честно: это подсказка, не перевод",[
+  "Короткое мяу почти всегда значит требование: еда или выход.",
+  "Длинное низкое мяу — недовольство или боль.",
+  "Частое мяу без причины — проверьте лоток и воду.",
+  "Собака лает коротко и высоко — игра. Низко и часто — тревога.",
+  "Скулит и ходит кругами — нужно к врачу, без нашего разбора."],
+  "Это наблюдения по тону и длительности. Точного перевода не существует, обещать его нельзя."],
+ ["Ищешь работу","Проверка, чтобы не попасть в обман",[
+  "Проверьте название компании: ИНН, адрес, срок регистрации.",
+  "Не платите за трудоустройство, обучение и «доступ к базе».",
+  "Отказ от договора и просьба прислать деньги на карту — красный флаг.",
+  "Сверьте зарплату с рынком: сильно выше = обман.",
+  "Напишите нашей проверке: скажем, похоже на обман или нет."],
+  "Наши агенты не могут гарантировать трудоустройство."]
 ];
 const CH=[["Кейсы и отзывы","smirnov_keysy"],["Работа","smirnov_rabota"],["Кино и сериалы","smirnov_kino_seriali"],["Новости ИИ","smirnov_ai_news"],["Голосовые агенты","smirnov_voice_ai"],["ИИ-мультики","smirnov_mult"],["Защита голоса","smirnov_voiceguard"],["Защита от подписок","smirnov_subguard"]];
 const gs=["g1","g2","g3","g4"];
-DATA.forEach((gr,i)=>{const box=document.getElementById(gs[i]);gr[1].forEach(s=>{const el=document.createElement("div");el.className="item";el.innerHTML='<div><div class="n">'+s[0]+'</div><div class="d">'+s[1]+'</div></div><div class="price">'+s[2]+'</div>';el.onclick=()=>openSheet(s);box.appendChild(el);});});
-const cbox=document.getElementById("kanaly");
-cbox.innerHTML='<div class="card"><div class="h">Наши каналы</div><div class="p">Подпишитесь на то, что вам нужно.</div></div>'+
- CH.map(c=>'<a class="ch" href="https://t.me/'+c[1]+'" target="_blank"><span class="t">'+c[0]+'</span><span class="g">Открыть</span></a>').join("")+
- '<div class="card" style="margin-top:12px"><div class="h">Заявка в два нажатия</div><div class="p">Напишите боту, он задаст три вопроса и передаст заявку.</div><a class="btn" href="'+BOT+'" target="_blank">Открыть бота</a></div>';
+DATA.forEach((gr,i)=>{const b=document.getElementById(gs[i]);gr[1].forEach(s=>{const el=document.createElement("div");el.className="item";el.innerHTML='<div><div class="n">'+s[0]+'</div><div class="d">'+s[1]+'</div></div><div class="price">'+s[2]+'</div>';el.onclick=()=>openSheet(s);b.appendChild(el);});});
+document.getElementById("chans").innerHTML=CH.map(c=>'<a class="ch" href="https://t.me/'+c[1]+'" target="_blank"><span class="t">'+c[0]+'</span><span class="g">Открыть</span></a>').join("");
+const pb=document.getElementById("pomosh");
+HELP.forEach((h,i)=>{
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML='<div class="h">'+h[0]+'</div><div class="p">'+h[1]+'</div>'+
+    h[2].map((s,j)=>'<div class="step"><div class="num">'+(j+1)+'</div><div class="st">'+s+'</div></div>').join("")+
+    '<div class="warn">'+h[3]+'</div>';
+  pb.appendChild(d);
+});
 const sheet=document.getElementById("sheet"),mask=document.getElementById("mask");
 let cur=null;
-function openSheet(s){cur=s;document.getElementById("sname").textContent=s[0];document.getElementById("sdesc").textContent=s[1];document.getElementById("sprice").textContent=s[2];document.getElementById("done").classList.add("hide");sheet.classList.add("on");mask.classList.add("on");}
+function openSheet(s){cur=s;document.getElementById("sname").textContent=s[0];document.getElementById("sdesc").textContent=s[1];document.getElementById("sprice").textContent=s[2];document.getElementById("done").classList.add("hide");document.getElementById("sextra").innerHTML="";sheet.classList.add("on");mask.classList.add("on");}
 mask.onclick=()=>{sheet.classList.remove("on");mask.classList.remove("on");};
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");["uslugi","zarabotat","kanaly"].forEach(id=>document.getElementById(id).classList.add("hide"));document.getElementById(t.dataset.t).classList.remove("hide");});
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");["uslugi","pomosh","zarabotat","kabinet"].forEach(id=>document.getElementById(id).classList.add("hide"));document.getElementById(t.dataset.t).classList.remove("hide");});
 function refCode(){let c=localStorage.getItem("sm_ref");if(!c){c="sm"+Math.random().toString(36).slice(2,8);localStorage.setItem("sm_ref",c);}return c;}
 const rl=BOT+"?start=ref_"+refCode();
 document.getElementById("reflink").textContent=rl;
-document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(rl);document.getElementById("copy").textContent="Скопировано";}catch(e){document.getElementById("copy").textContent="Ссылка выше";}};
-document.getElementById("share").onclick=()=>{if(navigator.share){navigator.share({title:"Смирнов Медиа",text:"Услуги и защита",url:rl});}};
+document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(rl);document.getElementById("copy").textContent="Скопировано";}catch(e){}};
+document.getElementById("share").onclick=()=>{if(navigator.share){navigator.share({title:"Смирнов Медиа",url:rl});}};
+function orders(){try{return JSON.parse(localStorage.getItem("sm_orders")||"[]");}catch(e){return[];}}
+function pts(){return parseInt(localStorage.getItem("sm_pts")||"0",10);}
+function drawDash(){const o=orders(),p=pts();
+  document.getElementById("orders").innerHTML=o.length?o.map(x=>'<div style="margin-top:6px">'+x.name+' — '+x.service+'</div>').join(""):"Пока пусто.";
+  ["k1","k2"].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=o.length;});
+  const k2=document.getElementById("k2");if(k2)k2.textContent=p;
+  const k3=document.getElementById("k3");if(k3)k3.textContent=Math.floor(p/100)*500+" ₽";
+  const p1=document.getElementById("pts2");if(p1)p1.textContent=p;
+  const lv=document.getElementById("lvl");if(lv)lv.textContent=1+Math.floor(p/200);
+}
+drawDash();
 function toBot(s){window.open(BOT+"?start=order_"+encodeURIComponent(s),"blank");}
 async function sendOrder(s){
-  const name=document.getElementById("fname").value.trim();
-  const phone=document.getElementById("fphone").value.trim();
-  const d=document.getElementById("done");
+  const name=document.getElementById("fname").value.trim(),phone=document.getElementById("fphone").value.trim(),d=document.getElementById("done");
   if(name.length<2||phone.length<6){d.textContent="Напишите имя и телефон.";d.classList.remove("hide");return;}
   d.textContent="Отправляем...";d.classList.remove("hide");
-  const c=new AbortController();const t=setTimeout(()=>c.abort(),6000);
-  let sent=false;
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);let sent=false;
   try{const r=await fetch("https://www.smirnovmedia.ru/api/agent-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({service:s.name,price:s.price,name,phone,ref:refCode(),from:"miniapp"}),signal:c.signal});sent=r.ok;}catch(e){sent=false;}finally{clearTimeout(t);}
-  if(sent){d.textContent="Заявка принята. Ответим в течение 15 минут в рабочее время.";}
-  else{d.textContent="Открываем Telegram — там бот передаст заявку.";toBot(s.name);}
+  const o=orders();o.push({name,service:s.name,price:s.price,at:Date.now()});
+  try{localStorage.setItem("sm_orders",JSON.stringify(o));localStorage.setItem("sm_pts",String(pts()+10));}catch(e){}
+  drawDash();
+  if(sent){d.textContent="Заявка принята. +10 баллов. Ответим за 15 минут.";}
+  else{d.textContent="Открываем Telegram — бот передаст заявку.";toBot(s.name);}
 }
 document.getElementById("send").onclick=()=>{if(cur)sendOrder({name:cur[0],price:cur[2]});};
 document.getElementById("tobot").onclick=()=>{toBot(cur?cur[0]:"");};
+function arturSpeak(){
+  const txt="Здравствуйте! Я Артурчик. Выберите услугу, я подскажу цену и срок.";
+  try{const u=new SpeechSynthesisUtterance(txt);u.lang="ru-RU";u.rate=0.98;speechSynthesis.speak(u);}catch(e){}
+}
+document.querySelector(".avatar").onclick=arturSpeak;
 if(window.Telegram&&window.Telegram.WebApp){try{Telegram.WebApp.ready();Telegram.WebApp.expand();}catch(e){}}
 </script>
 </body>
