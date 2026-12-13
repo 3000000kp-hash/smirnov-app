@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пульт · Смирнов Медиа</title>
+<style>
+:root{--card:#101a29;--card2:#0c1420;--line:#1c2a3d;--tx:#e9eff8;--mut:#8ea1ba;--ac:#38d6c0;--warn:#f0b25a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#122236 0%,#070b14 55%,#05080f 100%);color:var(--tx);font:400 15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 40px}
+.brand{font-size:19px;font-weight:650}.brand span{color:var(--ac)}
+.sub{color:var(--mut);font-size:12.5px;margin-top:3px}
+.card{background:linear-gradient(180deg,var(--card),#0c1523);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:11px}
+.h{font-size:16px;font-weight:620;margin-bottom:6px}.p{color:var(--mut);font-size:13.5px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:15px;font-size:15px;font-weight:600;background:linear-gradient(180deg,#39e0c8,#22a89e);color:#04211f;margin-top:11px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ac);box-shadow:inset 0 0 0 1px #23525f}
+.input{width:100%;background:#0a1220;border:1px solid var(--line);border-radius:13px;color:var(--tx);padding:13px;font-size:15px;margin-top:8px;outline:none}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #16233a;font-size:14px}
+.row:last-child{border:0}
+.row a{color:var(--ac);text-decoration:none;font-size:13px}
+.warn{color:var(--warn);font-size:12px;margin-top:8px;line-height:1.45}
+.tag{font-size:11px;color:var(--mut)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Пульт <span>Смирнов Медиа</span></div>
+  <div class="sub">Один экран для всех точек</div>
+
+  <div class="card" id="gate">
+    <div class="h">Вход</div>
+    <div class="p">Введите кодовое слово. Это быстрый замок от случайного взгляда, а не шифрование.</div>
+    <input class="input" id="code" type="password" placeholder="кодовое слово">
+    <button class="btn" id="go">Открыть</button>
+    <div class="warn">Настоящая защита требует сервера: любой код на странице виден тому, кто умеет читать код страницы.</div>
+  </div>
+
+  <div id="main" class="hide">
+    <div class="card">
+      <div class="h">Приложение</div>
+      <div class="row"><span>Русская версия</span><a href="https://3000000kp-hash.github.io/smirnov-app/index.html">открыть</a></div>
+      <div class="row"><span>English version</span><a href="https://3000000kp-hash.github.io/smirnov-app/en.html">open</a></div>
+      <div class="row"><span>Бот и заявки</span><a href="https://t.me/SmirnovMediaBot">открыть</a></div>
+    </div>
+
+    <div class="card">
+      <div class="h">Каналы</div>
+      <div id="ch"></div>
+    </div>
+
+    <div class="card">
+      <div class="h">Что где лежит</div>
+      <div class="row"><span>Сайт</span><a href="https://www.smirnovmedia.ru">smirnovmedia.ru</a></div>
+      <div class="row"><span>Код приложения</span><a href="https://github.com/3000000kp-hash/smirnov-app">GitHub</a></div>
+      <div class="row"><span>Документы и цены</span><a href="https://github.com/3000000kp-hash/smirnovmedia-ai">GitHub</a></div>
+    </div>
+
+    <div class="card">
+      <div class="h">Честно про шифрование</div>
+      <div class="p">Каналы Telegram нельзя зашифровать: у канала нет секретного режима, всё, что в нём, видно подписчикам и поиску. Секретный чат есть только в личной переписке.</div>
+      <div class="warn">Что делаем вместо: закрываем вход в бота, храним токен вне страниц, заявки идут только в бота. Для настоящего пульта с паролем нужен сервер — сделаю, когда скажешь.</div>
+    </div>
+  </div>
+</div>
+<script>
+const CODE="smirnov2027";
+const CH=[["Кейсы и отзывы","smirnov_keysy"],["Работа","smirnov_rabota"],["Кино и сериалы","smirnov_kino_seriali"],["Новости ИИ","smirnov_ai_news"],["Голосовые агенты","smirnov_voice_ai"],["ИИ-мультики","smirnov_mult"],["Защита голоса","smirnov_voiceguard"],["Защита от подписок","smirnov_subguard"]];
+document.getElementById("ch").innerHTML=CH.map(c=>'<div class="row"><span>'+c[0]+'</span><a href="https://t.me/'+c[1]+'">открыть</a></div>').join("");
+document.getElementById("go").onclick=()=>{
+  const v=document.getElementById("code").value.trim().toLowerCase();
+  if(v===CODE){document.getElementById("gate").classList.add("hide");document.getElementById("main").classList.remove("hide");try{localStorage.setItem("sm_pult","1")}catch(e){}}
+  else{document.getElementById("code").value="";document.getElementById("code").placeholder="Не то. Попробуйте ещё";}
+};
+try{if(localStorage.getItem("sm_pult")==="1"){document.getElementById("gate").classList.add("hide");document.getElementById("main").classList.remove("hide");}}catch(e){}
+</script>
+</body>
+</html>
